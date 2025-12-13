@@ -81,6 +81,9 @@
 *                                STRUCTURES AND OTHER TYPEDEFS
 ==================================================================================================*/
 
+typedef uint16 Dio_ChannelType;
+typedef uint8 Dio_PortType;
+
 typedef struct
 {
     VAR(uint16, DIO_VAR) mask;

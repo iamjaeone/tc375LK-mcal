@@ -28,9 +28,9 @@
 #define PWM_DE_INIT_API                     (STD_OFF)
 #define PWM_VERSION_INFO_API                (STD_ON)
 
-#define PwmConf_PwmChannel_ATOM_1_Channel_5 ((Pwm_ChannelType)0u)
+#define PwmConf_PwmChannel_ATOM_1_Channel_5 (0u)
 
-#define PWM_NUMBER_OF_CHANNELS            (1u)
+#define PWM_NUMBER_OF_CHANNELS              (1u)
 
 
 #endif /* PWM_CFG_H */

@@ -87,4 +87,18 @@
 #define PWM_REGSPACE
 
 
+#define ADC_CODE
+#define ADC_CONST
+#define ADC_APPL_DATA
+#define ADC_APPL_CONST
+#define ADC_APPL_CODE
+#define ADC_CALLOUT_CODE
+#define ADC_VAR_NOINIT
+#define ADC_VAR_POWER_ON_INIT
+#define ADC_VAR_FAST
+#define ADC_VAR
+#define ADC_REGSPACE
+
+
+
 #endif /* COMPILER_CFG_H */

@@ -16,6 +16,7 @@
 #define MCU_SW_MAJOR_VERSION_PBCFG_C               1
 #define MCU_SW_MINOR_VERSION_PBCFG_C               0
 #define MCU_SW_PATCH_VERSION_PBCFG_C               0
+
 /*==================================================================================================
 * FILE VERSION CHECKS
 ==================================================================================================*/

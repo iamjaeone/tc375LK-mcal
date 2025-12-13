@@ -39,9 +39,6 @@
 *                                          Type Definitions
 ==================================================================================================*/
 
-typedef uint16 Dio_ChannelType;
-
-typedef uint8 Dio_PortType;
 
 
 
@@ -56,10 +53,10 @@ typedef uint8 Dio_PortType;
 #define DIO_MASKED_WRITE_PORT_API     (STD_ON)
 
 /* Port Configuration */
-#define DioConf_DioPort_DioPort_0  (Dio_PortType)0x000
+#define DioConf_DioPort_DioPort_0  (0x000)
 
 /* Channel Configuration */
-#define DioConf_DioChannel_DioPort_0_DioPin_5 (Dio_ChannelType) (0x10 * 0 + 5)
-#define DioConf_DioChannel_DioPort_0_DioPin_6 (Dio_ChannelType) (0x10 * 0 + 6)
+#define DioConf_DioChannel_DioPort_0_DioPin_5 (0x10 * 0 + 5)
+#define DioConf_DioChannel_DioPort_0_DioPin_6 (0x10 * 0 + 6)
 
 #endif /* DIO_CFG_H */
