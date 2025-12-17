@@ -100,5 +100,19 @@
 #define ADC_REGSPACE
 
 
+#define CAN_CODE
+#define CAN_CONST
+#define CAN_APPL_DATA
+#define CAN_APPL_CONST
+#define CAN_APPL_CODE
+#define CAN_CALLOUT_CODE
+#define CAN_VAR_NOINIT
+#define CAN_VAR_POWER_ON_INIT
+#define CAN_VAR_FAST
+#define CAN_VAR
+#define CAN_REGSPACE
+
+
+#define AUTOSAR_COMSTACKDATA
 
 #endif /* COMPILER_CFG_H */

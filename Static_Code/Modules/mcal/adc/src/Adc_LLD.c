@@ -63,7 +63,7 @@
 * LOCAL FUNCTIONS
 ==================================================================================================*/
 
-static void Adc_ClockEnable(void)
+static void Adc_LLD_ClockEnable(void)
 {
     RegLock_LLD_UnlockCpu();
     volatile uint32 *EVADC_CLC = (uint32 *)(EVADC_BASE_ADDR | EVADC_CLC_OFFSET);
@@ -72,7 +72,7 @@ static void Adc_ClockEnable(void)
     while((*EVADC_CLC & 0x2u) != 0u) {}
 }
 
-static void Adc_SetArbiterConfig(int group, int queue)
+static void Adc_LLD_SetArbiterConfig(int group, int queue)
 {
     volatile uint32 *EVADC_ARBITRATION_CONFIG = (uint32 *)(EVADC_BASE_ADDR | EVADC_ARBITRATION_CONFIG_OFFSET(group));
     volatile uint32 *EVADC_ARBITRATION_PRIORITY = (uint32 *)(EVADC_BASE_ADDR | EVADC_ARBITRATION_PRIORITY_OFFSET(group));
@@ -81,20 +81,20 @@ static void Adc_SetArbiterConfig(int group, int queue)
     *EVADC_ARBITRATION_PRIORITY |= (1u << (24 + queue)); /* Enable Queue Input Source */
 }
 
-static void Adc_SetResultRegister(int group, int channel, int resReg)
+static void Adc_LLD_SetResultRegister(int group, int channel, int resReg)
 {
     volatile uint32 *EVADC_QUEUE_MODE = (uint32 *)(EVADC_BASE_ADDR | EVADC_GROUP_CHANNEL_CONTROL_OFFSET(group, channel));
     *EVADC_QUEUE_MODE &= ~(0xFu << 16);
     *EVADC_QUEUE_MODE |= ((resReg & 0xFu) << 16);
 }
 
-static void Adc_InputChannelToQueue(int group, int queue, int channelId, boolean refill)
+static void Adc_LLD_InputChannelToQueue(int group, int queue, int channelId, boolean refill)
 {
     volatile uint32 *EVADC_QUEUE_INPUT = (uint32 *)(EVADC_BASE_ADDR | EVADC_QUEUE_INPUT_OFFSET(group, queue));
     *EVADC_QUEUE_INPUT = (channelId & 0x1Fu) | (refill ? (1u << 5) : 0u);
 }
 
-static int Adc_GetResult(int group, int resReg)
+static int Adc_LLD_GetResult(int group, int resReg)
 {
     volatile uint32 *EVADC_RESULT = (uint32 *)(EVADC_BASE_ADDR | EVADC_GROUP_RESULT_OFFSET(group, resReg));
     return (int)(*EVADC_RESULT & 0xFFFu); /* Return the 12-bit result (default resolution) */
@@ -117,7 +117,7 @@ FUNC(void, ADC_CODE) Adc_LLD_Init
     P2CONST(Adc_GroupConfigType, AUTOMATIC, ADC_APPL_CONST) GroupCfg;
     P2CONST(Adc_ChannelConfigType, AUTOMATIC, ADC_APPL_CONST) ChannelCfg;
 
-    Adc_ClockEnable();
+    Adc_LLD_ClockEnable();
 
     for(GrpIdx = 0; GrpIdx < ConfigPtr->NumGroups; GrpIdx++)
     {
@@ -126,11 +126,11 @@ FUNC(void, ADC_CODE) Adc_LLD_Init
         for(ChIdx = 0; ChIdx < GroupCfg->NumChannels; ChIdx++)
         {
             ChannelCfg = &GroupCfg->ChannelConfigsPtr[ChIdx];
-            Adc_SetArbiterConfig(GroupCfg->HwGroupId, ChannelCfg->HwQueueId);
-            Adc_SetResultRegister(GroupCfg->HwGroupId, ChannelCfg->HwChannelId, ChannelCfg->HwResultRegId);
+            Adc_LLD_SetArbiterConfig(GroupCfg->HwGroupId, ChannelCfg->HwQueueId);
+            Adc_LLD_SetResultRegister(GroupCfg->HwGroupId, ChannelCfg->HwChannelId, ChannelCfg->HwResultRegId);
             if(ChannelCfg -> ConversionMode == ADC_CONV_MODE_CONTINUOUS)
             {
-                Adc_InputChannelToQueue(GroupCfg->HwGroupId, ChannelCfg->HwQueueId, ChannelCfg->HwChannelId, TRUE);
+                Adc_LLD_InputChannelToQueue(GroupCfg->HwGroupId, ChannelCfg->HwQueueId, ChannelCfg->HwChannelId, TRUE);
             }
         }
     }
@@ -150,7 +150,7 @@ FUNC(void, ADC_CODE) Adc_LLD_StartGroupConversion
         ChannelCfg = &GroupPtr->ChannelConfigsPtr[ChIdx];
         volatile uint32 *EVADC_QUEUE_MODE = (uint32 *)(EVADC_BASE_ADDR | (EVADC_QUEUE_MODE_OFFSET(GroupPtr->HwGroupId, ChannelCfg->HwQueueId)));
         
-        Adc_InputChannelToQueue(
+        Adc_LLD_InputChannelToQueue(
             GroupPtr->HwGroupId,
             ChannelCfg->HwQueueId,
             ChannelCfg->HwChannelId,
@@ -190,7 +190,7 @@ FUNC(void, ADC_CODE) Adc_LLD_ReadGroup
     for(ChIdx = 0; ChIdx < GroupPtr->NumChannels; ChIdx++)
     {
         ChannelCfg = &GroupPtr->ChannelConfigsPtr[ChIdx];
-        DataBufferPtr[ChIdx] = (Adc_ValueGroupType)Adc_GetResult(GroupPtr->HwGroupId, ChannelCfg->HwResultRegId);
+        DataBufferPtr[ChIdx] = (Adc_ValueGroupType)Adc_LLD_GetResult(GroupPtr->HwGroupId, ChannelCfg->HwResultRegId);
     }
 }
 #endif

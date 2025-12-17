@@ -48,7 +48,7 @@ static CONST(Port_PinConfigType, PORT_CONST) Port_PinConfigPB[PORT_NUMBER_OF_POR
         .PinId                  = PortConf_PortPin_PortContainer_0_PortPin_5,
         .PinDirection           = PORT_PIN_OUT,                     
         .PinInitialMode         = PORT_PIN_MODE_OUTPUT_PP_GPIO,     
-        .PinLevelValue          = PORT_PIN_LEVEL_LOW,               
+        .PinLevelValue          = PORT_PIN_LEVEL_HIGH,               
         .PinDirectionChangeable = (boolean)TRUE,                    
         .PinModeChangeable      = (boolean)TRUE                     
     },
@@ -58,6 +58,24 @@ static CONST(Port_PinConfigType, PORT_CONST) Port_PinConfigPB[PORT_NUMBER_OF_POR
         .PinDirection           = PORT_PIN_OUT,
         .PinInitialMode         = PORT_PIN_MODE_OUTPUT_PP_ALT1,
         .PinLevelValue          = PORT_PIN_LEVEL_HIGH,              
+        .PinDirectionChangeable = (boolean)TRUE,
+        .PinModeChangeable      = (boolean)TRUE
+    },
+
+    {
+        .PinId = PortConf_PortPin_PortContainer_20_PortPin_8,
+        .PinDirection           = PORT_PIN_OUT,
+        .PinInitialMode         = PORT_PIN_MODE_OUTPUT_PP_ALT5,
+        .PinLevelValue          = PORT_PIN_LEVEL_LOW,
+        .PinDirectionChangeable = (boolean)TRUE,
+        .PinModeChangeable      = (boolean)TRUE
+    },
+
+    {
+        .PinId = PortConf_PortPin_PortContainer_20_PortPin_6,
+        .PinDirection           = PORT_PIN_OUT,
+        .PinInitialMode         = PORT_PIN_MODE_OUTPUT_PP_GPIO,
+        .PinLevelValue          = PORT_PIN_LEVEL_LOW,
         .PinDirectionChangeable = (boolean)TRUE,
         .PinModeChangeable      = (boolean)TRUE
     }

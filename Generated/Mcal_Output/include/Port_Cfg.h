@@ -41,6 +41,12 @@
 #define PortConf_PortPin_PortContainer_0_PortPin_5 ((0x10 * 0 + 5))
 #define PortConf_PortPin_PortContainer_0_PortPin_6 ((0x10 * 0 + 6))
 
-#define PORT_NUMBER_OF_PORT_PINS                (2)
+// CAN pins
+#define PortConf_PortPin_PortContainer_20_PortPin_8 ((0x10 * 20 + 8))
+#define PortConf_PortPin_PortContainer_20_PortPin_6 ((0x10 * 20 + 6))
+
+
+#define PORT_NUMBER_OF_PORT_PINS                (4u)
+
 
 #endif /* PORT_CFG_H */
